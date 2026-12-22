@@ -17,7 +17,106 @@ export interface MenuItem {
   category: MenuCategoryId;
   tags?: DietaryTag[];
   highlight?: boolean;
+  photo?: string;
 }
+
+export const CATEGORY_DEFAULT_PHOTO: Record<MenuCategoryId, { src: string; caption: string }> = {
+  fisch: {
+    src: './images/dish-fischpfanne.jpg',
+    caption: 'Fischpfanne „Schmuggler“ — drei gebratene Fischfilets mit Bratkartoffeln',
+  },
+  schnitzel: {
+    src: './images/dish-hafenschnitzel.jpg',
+    caption: 'Siedlungs- & Hafenschnitzel mit Speck, Zwiebeln und Champignons',
+  },
+  'fleisch-steak': {
+    src: './images/dish-rumpsteak.jpg',
+    caption: 'Rumpsteak ca. 220 g — auf den Punkt gebraten mit Bratkartoffeln',
+  },
+  'kleiner-hunger': {
+    src: './images/dish-matjestatar.jpg',
+    caption: 'Frischer Matjes — klassisch norddeutsch serviert',
+  },
+  suppen: {
+    src: './images/interior-napkin-detail.jpg',
+    caption: 'Wärmende Insel-Suppen zum Auftakt',
+  },
+  'gefluegel-pasta': {
+    src: './images/interior-warm-tables.jpg',
+    caption: 'Von Land und Meer — frisch aus der Kombüse',
+  },
+  kinderkarte: {
+    src: './images/interior-long-table.jpg',
+    caption: 'Familienfreundlich seit Generationen',
+  },
+  nachtisch: {
+    src: './images/interior-rose-table.jpg',
+    caption: 'Etwas Süßes zum Ausklang des Abends',
+  },
+};
+
+export const DISH_PHOTO_MAP: Record<string, { src: string; caption: string }> = {
+  'fischpfanne-schmuggler': {
+    src: './images/dish-fischpfanne.jpg',
+    caption: 'Fischpfanne „Schmuggler“ mit Kräuterbutter und Bratkartoffeln',
+  },
+  'kutterscholle-finkenwerder': {
+    src: './images/dish-scholle.jpg',
+    caption: 'Frische Nordsee-Kutterscholle, goldbraun gebraten',
+  },
+  'kutterscholle-muellerin': {
+    src: './images/dish-scholle.jpg',
+    caption: 'Große Kutterscholle „Müllerin Art“ mit zerlassener Butter',
+  },
+  'schollenfilet-jan-rass': {
+    src: './images/dish-scholle.jpg',
+    caption: 'Schollenfilet „Jan Rass“ in feiner Eihülle',
+  },
+  'matjes-seemann': {
+    src: './images/dish-matjestatar.jpg',
+    caption: 'Nordische Matjes-Spezialitäten aus der Kombüse',
+  },
+  'matjestopf': {
+    src: './images/dish-matjestatar.jpg',
+    caption: 'Matjestopf „Großmütterchen“ mit Äpfeln und Zwiebeln',
+  },
+  'siedlungs-schnitzel': {
+    src: './images/dish-hafenschnitzel.jpg',
+    caption: 'Siedlungs-Schnitzel mit Speck, Zwiebeln und Champignons',
+  },
+  'norderneyer-schnitzel': {
+    src: './images/dish-hafenschnitzel.jpg',
+    caption: 'Norderneyer Schnitzel aus der Pfanne',
+  },
+  'puszta-schnitzel': {
+    src: './images/dish-schnitzel.jpg',
+    caption: 'Puszta-Schnitzel mit würziger Paprikasauce und Pommes frites',
+  },
+  'schnitzel-jaeger': {
+    src: './images/dish-schnitzel.jpg',
+    caption: 'Schnitzel „Jäger Art“ vom Schweinerücken',
+  },
+  'schnitzel-wiener': {
+    src: './images/dish-schnitzel.jpg',
+    caption: 'Klassisches Schnitzel „Wiener Art“',
+  },
+  'rumpsteak-schmuggler': {
+    src: './images/dish-rumpsteak.jpg',
+    caption: 'Rumpsteak „Schmuggler“ (ca. 220 g) mit Bratkartoffeln',
+  },
+  'rumpsteak-klassisch': {
+    src: './images/dish-rumpsteak.jpg',
+    caption: 'Rumpsteak mit Kräuterbutter und Bratkartoffeln',
+  },
+  'rumpsteak-mexiko': {
+    src: './images/dish-rumpsteak.jpg',
+    caption: 'Rumpsteak „Mexiko“ mit Pfeffersauce',
+  },
+  'norderneyer-grillteller': {
+    src: './images/dish-rumpsteak.jpg',
+    caption: 'Norderneyer Grillteller auf Bratkartoffeln',
+  },
+};
 
 export interface MenuCategory {
   id: MenuCategoryId;

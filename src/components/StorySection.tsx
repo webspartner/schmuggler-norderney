@@ -1,94 +1,101 @@
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
+import { ArrowRight } from 'lucide-react';
 import { RESTAURANT } from '../data/restaurantData';
 
 export function StorySection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const insetY = useTransform(scrollYProgress, [0, 1], ['28px', '-28px']);
+
   return (
-    <section id="haus" className="border-t border-[#0B1319]/10 bg-[#F2F1ED] py-20 sm:py-28">
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left Sticky Index & Editorial Quote */}
-          <div className="lg:col-span-5">
-            <span className="font-mono-meta text-[#0B1319]/50">01 / Das Haus</span>
-            <h2 className="mt-4 font-serif text-4xl leading-[1.04] tracking-[-0.02em] text-[#0B1319] sm:text-5xl lg:text-[3.4rem]">
-              Manche Gäste kamen einst auf dem Arm — und kommen heute mit der eigenen Familie.
-            </h2>
-
-            <div className="mt-8 space-y-4 text-[15px] leading-relaxed text-[#0B1319]/72">
-              <p>
-                Seit {RESTAURANT.foundedYear} steht der Schmuggler in der Norderneyer
-                Nordhelmsiedlung für Beständigkeit ohne Schnörkel. Während Trends kommen und gehen,
-                bleibt bei uns entscheidend, was auf dem Teller liegt: frischer Fisch aus der
-                Nordsee, sauber gebratene Steaks und gutbürgerliche Klassiker.
-              </p>
-              <p>
-                Hinter dieser Kontinuität steht eine eingespielte Mannschaft, die das Haus mit
-                Ruhe, Herzlichkeit und Stolz führt — abends im holzvertäfelten Gastraum genauso wie
-                im Sommer auf unserer geschützten Terrasse.
-              </p>
-            </div>
-
-            {/* Minimal Metric Hairlines */}
-            <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-[#0B1319]/12 pt-6">
+    <section id="haus" ref={sectionRef} className="paper-grain bg-[#ECE7DD] py-20 sm:py-28 lg:py-32">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
+        {/* Barrafina-inspired flush architectural block composition */}
+        <div className="grid grid-cols-1 lg:grid-cols-12">
+          {/* Left Flush Stacked Architectural Blocks */}
+          <div className="flex flex-col lg:col-span-5">
+            {/* Prussian Maritime Blue Story Block */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-1 flex-col justify-between bg-[#10293D] p-8 text-[#F6F3EC] sm:p-11 lg:p-12"
+            >
               <div>
-                <dt className="font-mono-meta text-[#0B1319]/50">Seit</dt>
-                <dd className="mt-1 font-serif text-3xl text-[#0B1319]">1973</dd>
-              </div>
-              <div>
-                <dt className="font-mono-meta text-[#0B1319]/50">Jahre</dt>
-                <dd className="mt-1 font-serif text-3xl text-[#0B1319]">53</dd>
-              </div>
-              <div>
-                <dt className="font-mono-meta text-[#0B1319]/50">Küche</dt>
-                <dd className="mt-1 font-serif text-3xl text-[#0B1319]">Frisch</dd>
-              </div>
-            </dl>
-          </div>
-
-          {/* Right Editorial Photography Diptych — Clean, Sharp, Unobstructed */}
-          <div className="grid gap-6 sm:grid-cols-12 lg:col-span-7">
-            <figure className="sm:col-span-7">
-              <div className="overflow-hidden bg-[#E5E3DD]">
                 <img
-                  src="./images/interior-bell.jpg"
-                  alt="Messing-Schiffsglocke am Fensterplatz im Restaurant Schmuggler"
-                  className="aspect-[4/5] w-full object-cover"
+                  src="./images/house-sketch-white.png"
+                  alt="Zeichnung Restaurant Schmuggler Birkenweg 24"
+                  className="h-16 w-auto object-contain opacity-90"
                   loading="lazy"
                 />
+
+                <h2 className="mt-8 font-serif text-4xl font-light leading-[1.08] tracking-[-0.015em] text-[#F6F3EC] sm:text-[2.75rem]">
+                  Zuhause in der Nordhelmsiedlung — seit über fünfzig Jahren.
+                </h2>
+
+                <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-[#F6F3EC]/80">
+                  <p>
+                    Viele unserer Gäste besuchen den Schmuggler seit Jahrzehnten. Manche wurden
+                    einst noch von ihren Eltern auf dem Arm hereingetragen und sitzen heute mit der
+                    eigenen Familie am Holztisch.
+                  </p>
+                  <p>
+                    Was uns trägt, ist keine schnelle Mode, sondern ehrliche Inselküche: frische
+                    Nordsee-Scholle, saftige Steaks, kräftige Schnitzel und eine Mannschaft, die ihr
+                    Handwerk liebt.
+                  </p>
+                </div>
               </div>
-              <figcaption className="mt-3 flex items-center justify-between font-mono-meta text-[#0B1319]/55">
-                <span>Fig. 01 — Schiffsglocke am Fenster</span>
-                <span>53°42′N</span>
-              </figcaption>
-            </figure>
 
-            <div className="flex flex-col justify-between gap-6 sm:col-span-5">
-              <figure>
-                <div className="overflow-hidden bg-[#E5E3DD]">
-                  <img
-                    src="./images/terrace.jpg"
-                    alt="Überdachte Außenterrasse des Schmuggler im Birkenweg"
-                    className="aspect-[4/3] w-full object-cover"
-                    loading="lazy"
-                  />
-                </div>
-                <figcaption className="mt-3 font-mono-meta text-[#0B1319]/55">
-                  Fig. 02 — Terrasse im Birkenweg
-                </figcaption>
-              </figure>
+              <div className="mt-10 flex items-center gap-8 border-t border-[#F6F3EC]/15 pt-6 text-xs uppercase tracking-[0.16em] text-[#F6F3EC]/65">
+                <span>Gegründet {RESTAURANT.foundedYear}</span>
+                <span>Birkenweg 24</span>
+              </div>
+            </motion.div>
 
-              <figure>
-                <div className="overflow-hidden bg-[#E5E3DD]">
-                  <img
-                    src="./images/hero-main.jpg"
-                    alt="Gedeckte Tische und Modellschiff am Fenster"
-                    className="aspect-[4/3] w-full object-cover"
-                    loading="lazy"
-                  />
-                </div>
-                <figcaption className="mt-3 font-mono-meta text-[#0B1319]/55">
-                  Fig. 03 — Gastraum &amp; Details
-                </figcaption>
-              </figure>
-            </div>
+            {/* Terracotta Brick Action Block — docked flush below */}
+            <a
+              href={RESTAURANT.phoneHref}
+              className="group flex items-center justify-between bg-[#9C4A2D] px-8 py-7 text-[#F6F3EC] transition-colors hover:bg-[#843C22] sm:px-11 lg:px-12"
+            >
+              <div>
+                <span className="block text-[11px] font-medium uppercase tracking-[0.18em] text-[#F6F3EC]/80">
+                  Tisch reservieren &amp; Abholung
+                </span>
+                <span className="mt-1 block font-serif text-3xl font-light tracking-[-0.01em] sm:text-[2.1rem]">
+                  {RESTAURANT.phoneDisplay}
+                </span>
+              </div>
+              <ArrowRight className="h-6 w-6 transition-transform duration-300 group-hover:translate-x-2" />
+            </a>
+          </div>
+
+          {/* Right Full-Height Sunlit Photography with Overlapping Parallax Brass Bell */}
+          <div className="relative bg-[#DDD6C8] lg:col-span-7">
+            <img
+              src="./images/hero-main.jpg"
+              alt="Sonniger Fensterplatz mit Modellschiff und roten Rosen im Schmuggler"
+              className="h-full min-h-[380px] w-full object-cover lg:min-h-[680px]"
+              loading="lazy"
+            />
+
+            {/* Tactile parallax detail frame */}
+            <motion.div
+              style={{ y: insetY }}
+              className="hidden w-[38%] border-[10px] border-[#ECE7DD] bg-[#ECE7DD] shadow-[0_24px_60px_rgba(27,25,23,0.22)] lg:absolute lg:-bottom-10 lg:right-8 lg:block"
+            >
+              <img
+                src="./images/interior-bell.jpg"
+                alt="Messing-Schiffsglocke am Fenster"
+                className="aspect-[4/3] w-full object-cover"
+                loading="lazy"
+              />
+            </motion.div>
           </div>
         </div>
       </div>

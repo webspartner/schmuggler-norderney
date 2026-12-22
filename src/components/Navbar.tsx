@@ -1,24 +1,39 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { RESTAURANT } from '../data/restaurantData';
 
 const NAV_LINKS = [
-  { href: '#haus', label: 'Haus' },
-  { href: '#kombuese', label: 'Kombüse' },
+  { href: '#haus', label: 'Das Haus' },
+  { href: '#kombuese', label: 'Speisekarte' },
+  { href: '#galerie', label: 'Eindrücke' },
   { href: '#mannschaft', label: 'Mannschaft' },
-  { href: '#galerie', label: 'Galerie' },
+  { href: '#gutscheine', label: 'Gutscheine' },
   { href: '#kontakt', label: 'Kontakt' },
 ];
+
+function getNorderneyTime(): string {
+  return new Intl.DateTimeFormat('de-DE', {
+    timeZone: 'Europe/Berlin',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(new Date());
+}
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [islandTime, setIslandTime] = useState(getNorderneyTime);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 60);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const timer = setInterval(() => setIslandTime(getNorderneyTime()), 30_000);
+    return () => clearInterval(timer);
   }, []);
 
   useEffect(() => {
@@ -28,101 +43,117 @@ export function Navbar() {
     };
   }, [mobileOpen]);
 
+  const solid = scrolled || mobileOpen;
+
   return (
     <header
-      className={`sticky top-0 z-50 transition-colors duration-200 ${
-        scrolled || mobileOpen
-          ? 'border-b border-[#0B1319]/10 bg-[#FAFAF8]/95 backdrop-blur-md'
-          : 'border-b border-[#0B1319]/8 bg-[#FAFAF8]'
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        solid
+          ? 'border-b border-[#1B1917]/10 bg-[#F6F3EC]/95 text-[#1B1917] backdrop-blur-md'
+          : 'bg-gradient-to-b from-[#15120F]/55 via-[#15120F]/20 to-transparent text-[#F6F3EC]'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-[1380px] items-center justify-between gap-6 px-5 sm:h-[72px] sm:px-8 lg:px-12">
-        {/* Brand */}
-        <a
-          href="#hafen"
-          onClick={() => setMobileOpen(false)}
-          className="flex shrink-0 items-center gap-3 focus:outline-none"
-        >
-          <img
-            src="./images/logo-navy.png"
-            alt="Schmuggler"
-            className="h-8 w-8 shrink-0 object-contain"
-          />
-          <span className="whitespace-nowrap font-serif text-[26px] leading-none tracking-[-0.01em] text-[#0B1319]">
-            Schmuggler
+      <div className="mx-auto flex h-[74px] max-w-[1440px] items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
+        {/* Left: Compact brand & live Norderney time */}
+        <div className="flex shrink-0 items-center gap-5">
+          <a
+            href="#hafen"
+            onClick={() => setMobileOpen(false)}
+            className="flex items-center gap-2.5 focus:outline-none"
+          >
+            <img
+              src={solid ? './images/logo-navy.png' : './images/logo-white.png'}
+              alt="Schmuggler"
+              className="h-7 w-7 shrink-0 object-contain"
+            />
+            <span className="wordmark-display text-[22px] font-medium tracking-[0.04em] uppercase leading-none">
+              Schmuggler
+            </span>
+          </a>
+          <span
+            className={`hidden text-[12px] tracking-[0.02em] xl:inline-block ${
+              solid ? 'text-[#1B1917]/50' : 'text-[#F6F3EC]/75'
+            }`}
+          >
+            Norderney · {islandTime} Uhr
           </span>
-        </a>
-
-        {/* Desktop Nav */}
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Hauptnavigation">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="whitespace-nowrap text-[13px] font-medium text-[#0B1319]/70 transition-colors hover:text-[#0B1319]"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        {/* Right CTA */}
-        <div className="hidden shrink-0 items-center gap-5 md:flex">
-          <a
-            href={RESTAURANT.phoneHref}
-            className="group inline-flex items-center gap-1.5 whitespace-nowrap border border-[#0B1319] bg-[#0B1319] px-4 py-2 text-[12px] font-medium tracking-[0.02em] text-[#FAFAF8] transition hover:bg-transparent hover:text-[#0B1319]"
-          >
-            <span>Reservieren · {RESTAURANT.phoneDisplay}</span>
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
         </div>
 
-        {/* Mobile trigger */}
-        <div className="flex items-center gap-3 md:hidden">
-          <a
-            href={RESTAURANT.phoneHref}
-            className="border border-[#0B1319] px-3 py-1.5 text-xs font-medium text-[#0B1319]"
-          >
-            Anrufen
-          </a>
-          <button
-            type="button"
-            onClick={() => setMobileOpen((v) => !v)}
-            aria-expanded={mobileOpen}
-            aria-label={mobileOpen ? 'Menü schließen' : 'Menü öffnen'}
-            className="inline-flex h-9 w-9 items-center justify-center text-[#0B1319]"
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
-      </div>
-
-      {/* Clean Mobile Drawer */}
-      {mobileOpen && (
-        <div className="fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col justify-between bg-[#FAFAF8] px-6 pb-10 pt-6 md:hidden">
-          <nav className="flex flex-col divide-y divide-[#0B1319]/10" aria-label="Mobile Navigation">
+        {/* Center/Right: Quiet uppercase nav like Barr */}
+        <div className="hidden items-center gap-8 lg:flex">
+          <nav className="flex items-center gap-7" aria-label="Hauptnavigation">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="py-4 font-serif text-4xl text-[#0B1319] transition hover:text-[#143B5C]"
+                className={`whitespace-nowrap text-[12px] font-medium uppercase tracking-[0.13em] transition-opacity hover:opacity-100 ${
+                  solid ? 'text-[#1B1917]/75 hover:text-[#10293D]' : 'text-[#F6F3EC]/90'
+                }`}
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          <div className="space-y-4 border-t border-[#0B1319]/10 pt-6">
+          <a
+            href={RESTAURANT.phoneHref}
+            className={`whitespace-nowrap px-5 py-2.5 text-[11.5px] font-semibold uppercase tracking-[0.14em] transition ${
+              solid
+                ? 'bg-[#10293D] text-[#F6F3EC] hover:bg-[#9C4A2D]'
+                : 'bg-[#F6F3EC] text-[#1B1917] hover:bg-[#ECE7DD]'
+            }`}
+          >
+            Tisch reservieren
+          </a>
+        </div>
+
+        {/* Mobile actions */}
+        <div className="flex items-center gap-3 lg:hidden">
+          <a
+            href={RESTAURANT.phoneHref}
+            className={`px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] ${
+              solid ? 'bg-[#10293D] text-[#F6F3EC]' : 'bg-[#F6F3EC] text-[#1B1917]'
+            }`}
+          >
+            Reservieren
+          </a>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? 'Menü schließen' : 'Menü öffnen'}
+            className="inline-flex h-10 w-10 items-center justify-center"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Full-Height Warm Linen Mobile Drawer */}
+      {mobileOpen && (
+        <div className="fixed inset-x-0 top-[74px] bottom-0 z-40 flex flex-col justify-between bg-[#F6F3EC] px-6 pb-10 pt-8 text-[#1B1917] lg:hidden">
+          <nav className="flex flex-col gap-2" aria-label="Mobile Navigation">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className="border-b border-[#1B1917]/10 py-3.5 font-serif text-4xl font-light text-[#1B1917] transition hover:text-[#9C4A2D]"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="space-y-4 pt-6">
             <a
               href={RESTAURANT.phoneHref}
-              className="flex w-full items-center justify-center gap-2 bg-[#0B1319] py-3.5 text-sm font-medium text-[#FAFAF8]"
+              className="block w-full bg-[#10293D] py-4 text-center text-xs font-semibold uppercase tracking-[0.16em] text-[#F6F3EC]"
             >
-              <span>Tisch reservieren · {RESTAURANT.phoneDisplay}</span>
-              <ArrowUpRight className="h-4 w-4" />
+              Anrufen · {RESTAURANT.phoneDisplay}
             </a>
-            <p className="font-mono-meta text-center text-[#0B1319]/55">
-              {RESTAURANT.street} · {RESTAURANT.postalCity}
+            <p className="text-center text-xs text-[#1B1917]/60">
+              {RESTAURANT.street}, {RESTAURANT.postalCity} · {islandTime} Uhr
             </p>
           </div>
         </div>

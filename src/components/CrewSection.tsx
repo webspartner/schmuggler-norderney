@@ -1,53 +1,98 @@
-import { CREW_MEMBERS } from '../data/restaurantData';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { CREW_MEMBERS, GUEST_REVIEWS } from '../data/restaurantData';
 
 export function CrewSection() {
+  const [activeReview, setActiveReview] = useState(0);
+  const currentReview = GUEST_REVIEWS[activeReview];
+
   return (
-    <section id="mannschaft" className="bg-[#0B1319] py-20 text-[#FAFAF8] sm:py-28">
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
-        {/* Header */}
-        <div className="grid items-end gap-8 border-b border-[#FAFAF8]/12 pb-10 lg:grid-cols-12">
+    <section id="mannschaft" className="bg-[#10293D] py-20 text-[#F6F3EC] sm:py-28 lg:py-32">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
+        {/* Crew Intro */}
+        <div className="grid items-end gap-8 pb-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <span className="font-mono-meta text-[#FAFAF8]/45">03 / Die Mannschaft</span>
-            <h2 className="mt-3 font-serif text-5xl leading-[1.0] tracking-[-0.02em] text-[#FAFAF8] sm:text-6xl">
+            <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-[#E4B88E]">
+              Die Mannschaft
+            </p>
+            <h2 className="mt-2 font-serif text-5xl font-light tracking-[-0.02em] text-[#F6F3EC] sm:text-6xl">
               An Deck &amp; in der Kombüse
             </h2>
           </div>
-          <div className="flex items-end justify-between gap-6 lg:col-span-5">
-            <p className="max-w-sm text-[14.5px] leading-relaxed text-[#FAFAF8]/68">
-              In allen Bereichen unseres Hauses finden sich Anklänge an die Seefahrt — deshalb
-              stellen wir unsere Mannschaft traditionell in nautischer Sprache vor.
-            </p>
-            <img
-              src="./images/house-sketch-white.png"
-              alt="Zeichnung Restaurant Schmuggler"
-              className="hidden h-14 w-auto shrink-0 object-contain opacity-70 sm:block"
-              loading="lazy"
-            />
-          </div>
+          <p className="text-[15px] leading-relaxed text-[#F6F3EC]/72 lg:col-span-5">
+            In allen Bereichen unseres Hauses finden sich Anklänge an die Seefahrt — Grund genug,
+            auch unsere Mannschaft ganz traditionell in nautischer Sprache vorzustellen.
+          </p>
         </div>
 
-        {/* Clean Portrait Grid — Zero Overlays on Photos */}
-        <div className="mt-12 grid grid-cols-2 gap-x-5 gap-y-10 sm:gap-x-7 lg:grid-cols-4">
+        {/* Crew Portraits — Warm Editorial Film Treatment blooming to Full Color on Hover */}
+        <div className="grid grid-cols-2 gap-x-5 gap-y-10 sm:gap-x-7 lg:grid-cols-4">
           {CREW_MEMBERS.map((member) => (
             <figure key={member.name} className="group">
-              <div className="overflow-hidden bg-[#162028]">
+              <div className="overflow-hidden bg-[#183852]">
                 <img
                   src={member.image}
                   alt={`${member.name} — ${member.nauticalRank}`}
-                  className="aspect-[3/4] w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+                  className="aspect-[3/4] w-full object-cover object-top saturate-[0.82] contrast-[1.03] transition duration-500 ease-out group-hover:scale-[1.03] group-hover:saturate-100"
                   loading="lazy"
                 />
               </div>
-              <figcaption className="mt-3.5 flex flex-col gap-0.5 border-t border-[#FAFAF8]/12 pt-3">
-                <span className="font-serif text-2xl leading-tight text-[#FAFAF8]">
+              <figcaption className="mt-3.5">
+                <h3 className="font-serif text-[23px] font-light leading-tight text-[#F6F3EC]">
                   {member.name}
-                </span>
-                <span className="font-mono-meta text-[#FAFAF8]/50">
+                </h3>
+                <p className="mt-0.5 font-serif text-[14px] italic text-[#E4B88E]">
                   {member.nauticalRank}
-                </span>
+                </p>
               </figcaption>
             </figure>
           ))}
+        </div>
+
+        {/* Integrated Curated Guest Voice Feature — Warm Magazine Pull-Quote */}
+        <div className="mt-24 border-t border-[#F6F3EC]/15 pt-16 sm:mt-28 sm:pt-20">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-[#E4B88E]">
+              Stimmen unserer Gäste
+            </p>
+
+            <div className="mt-7 min-h-[168px] flex flex-col justify-center">
+              <AnimatePresence mode="wait">
+                <motion.blockquote
+                  key={currentReview.author}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <p className="font-serif text-3xl font-light italic leading-snug text-[#F6F3EC] sm:text-4xl">
+                    „{currentReview.quote}“
+                  </p>
+                  <footer className="mt-5 text-[13px] tracking-[0.06em] text-[#F6F3EC]/65">
+                    {currentReview.author} · {currentReview.title.replace(/[„“]/g, '')}
+                  </footer>
+                </motion.blockquote>
+              </AnimatePresence>
+            </div>
+
+            {/* Quiet Guest Selector */}
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-6">
+              {GUEST_REVIEWS.map((r, i) => (
+                <button
+                  key={r.author}
+                  type="button"
+                  onClick={() => setActiveReview(i)}
+                  className={`pb-1 text-[13px] transition cursor-pointer ${
+                    activeReview === i
+                      ? 'border-b border-[#E4B88E] text-[#F6F3EC]'
+                      : 'text-[#F6F3EC]/45 hover:text-[#F6F3EC]/80'
+                  }`}
+                >
+                  {r.author}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
