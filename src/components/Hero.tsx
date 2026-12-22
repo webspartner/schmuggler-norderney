@@ -19,7 +19,7 @@ export function Hero() {
     <section
       id="hafen"
       ref={heroRef}
-      className="relative flex h-[100svh] min-h-[640px] max-h-[1080px] w-full flex-col justify-between overflow-hidden bg-[#1D1A17]"
+      className="relative flex h-[80svh] min-h-[480px] max-h-[920px] w-full flex-col justify-between overflow-hidden bg-[#1D1A17]"
     >
       {/* Full-bleed sunlit authentic dining room with subtle scroll parallax */}
       <motion.div style={{ y: imgY }} className="absolute inset-0 scale-[1.06]">
