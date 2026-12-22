@@ -29,165 +29,99 @@ export function LegalModal({ type, onClose }: LegalModalProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="legal-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#091724]/85 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1319]/80 p-4 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
-        className="relative flex max-h-[86vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-[#FAF8F4] text-[#1A232C] shadow-2xl"
+        className="relative flex max-h-[86vh] w-full max-w-2xl flex-col overflow-hidden border border-[#0B1319]/15 bg-[#FAFAF8] text-[#0B1319] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#0F2438]/12 bg-[#0F2438] px-6 py-4 text-[#FAF8F4]">
-          <h2 id="legal-modal-title" className="font-serif text-2xl font-semibold">
+        <div className="flex items-center justify-between border-b border-[#0B1319]/10 px-6 py-4">
+          <h2 id="legal-modal-title" className="font-serif text-3xl text-[#0B1319]">
             {type === 'impressum' ? 'Impressum' : 'Datenschutzerklärung'}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Fenster schließen"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#FAF8F4]/25 text-[#FAF8F4] transition hover:border-[#D4A866] hover:text-[#D4A866] cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center text-[#0B1319]/60 transition hover:text-[#0B1319] cursor-pointer"
           >
-            <X className="h-4 w-4" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
-        {/* Body */}
-        <div className="overflow-y-auto px-6 py-6 text-sm leading-relaxed text-[#4C5A68] space-y-5">
+        <div className="space-y-5 overflow-y-auto px-6 py-6 text-sm leading-relaxed text-[#0B1319]/72">
           {type === 'impressum' ? (
             <>
               <div>
-                <h3 className="font-serif text-xl font-semibold text-[#0F2438]">
-                  Angaben gemäß § 5 DDG / TMG
-                </h3>
-                <p className="mt-2">
-                  {RESTAURANT.owner}
-                  <br />
-                  {RESTAURANT.fullName}
-                  <br />
-                  {RESTAURANT.street}
-                  <br />
-                  {RESTAURANT.postalCity}
-                </p>
-              </div>
-
-              <div>
-                <h3 className="font-serif text-xl font-semibold text-[#0F2438]">Kontakt</h3>
-                <p className="mt-2">
-                  Telefon: {RESTAURANT.phoneDisplay}
-                  <br />
-                  Telefax: {RESTAURANT.faxDisplay}
-                  <br />
-                  E-Mail: {RESTAURANT.email}
-                </p>
-              </div>
-
-              <div>
-                <h3 className="font-serif text-xl font-semibold text-[#0F2438]">
-                  Umsatzsteuer-ID
-                </h3>
-                <p className="mt-2">
-                  Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:
-                  <br />
-                  {RESTAURANT.vatId}
-                </p>
-              </div>
-
-              <div>
-                <h3 className="font-serif text-xl font-semibold text-[#0F2438]">
-                  Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
-                </h3>
-                <p className="mt-2">
-                  {RESTAURANT.fullName}
-                  <br />
-                  Inh.: {RESTAURANT.owner}
+                <h3 className="font-medium text-[#0B1319]">Angaben gemäß § 5 DDG / TMG</h3>
+                <p className="mt-1.5">
+                  {RESTAURANT.owner} · {RESTAURANT.fullName}
                   <br />
                   {RESTAURANT.street}, {RESTAURANT.postalCity}
                 </p>
               </div>
-
               <div>
-                <h3 className="font-serif text-xl font-semibold text-[#0F2438]">
-                  Verbraucherstreitbeilegung / Universalschlichtungsstelle
-                </h3>
-                <p className="mt-2">
-                  Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer
-                  Verbraucherschlichtungsstelle teilzunehmen.
+                <h3 className="font-medium text-[#0B1319]">Kontakt</h3>
+                <p className="mt-1.5">
+                  Telefon: {RESTAURANT.phoneDisplay} · Telefax: {RESTAURANT.faxDisplay}
+                  <br />
+                  E-Mail: {RESTAURANT.email}
                 </p>
               </div>
-
               <div>
-                <h3 className="font-serif text-xl font-semibold text-[#0F2438]">
-                  Haftung für Inhalte, Links &amp; Urheberrecht
+                <h3 className="font-medium text-[#0B1319]">Umsatzsteuer-ID</h3>
+                <p className="mt-1.5">
+                  Umsatzsteuer-Identifikationsnummer gemäß § 27 a UStG: {RESTAURANT.vatId}
+                </p>
+              </div>
+              <div>
+                <h3 className="font-medium text-[#0B1319]">
+                  Verantwortlich nach § 18 Abs. 2 MStV
                 </h3>
-                <p className="mt-2">
-                  Als Diensteanbieter sind wir nach den allgemeinen Gesetzen für eigene Inhalte auf
-                  diesen Seiten verantwortlich. Für Inhalte verlinkter externer Websites Dritter
-                  übernehmen wir keine Gewähr; hierfür ist stets der jeweilige Anbieter oder Betreiber
-                  verantwortlich. Die durch die Seitenbetreiber erstellten Inhalte und Werke auf
-                  diesen Seiten unterliegen dem deutschen Urheberrecht.
+                <p className="mt-1.5">
+                  {RESTAURANT.fullName}, Inh. {RESTAURANT.owner}, {RESTAURANT.street},{' '}
+                  {RESTAURANT.postalCity}
+                </p>
+              </div>
+              <div>
+                <h3 className="font-medium text-[#0B1319]">Verbraucherstreitbeilegung</h3>
+                <p className="mt-1.5">
+                  Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer
+                  Verbraucherschlichtungsstelle teilzunehmen.
                 </p>
               </div>
             </>
           ) : (
             <>
               <div>
-                <h3 className="font-serif text-xl font-semibold text-[#0F2438]">
-                  1. Datenschutz auf einen Blick
-                </h3>
-                <p className="mt-2">
-                  Wir nehmen den Schutz Ihrer persönlichen Daten sehr ernst. Diese Website verzichtet
-                  auf unnötige Tracking-Cookies und bindet Drittanbieter-Karten (Google Maps) erst
-                  nach Ihrer ausdrücklichen Einwilligung per Klick ein.
+                <h3 className="font-medium text-[#0B1319]">1. Datenschutz auf einen Blick</h3>
+                <p className="mt-1.5">
+                  Diese Website verzichtet auf Tracking-Cookies und bindet externe Karteninhalte
+                  (Google Maps) erst nach Ihrer ausdrücklichen Einwilligung per Klick ein.
                 </p>
               </div>
-
               <div>
-                <h3 className="font-serif text-xl font-semibold text-[#0F2438]">
-                  2. Verantwortliche Stelle
-                </h3>
-                <p className="mt-2">
-                  {RESTAURANT.owner} · {RESTAURANT.fullName}
-                  <br />
-                  {RESTAURANT.street}, {RESTAURANT.postalCity}
-                  <br />
-                  Telefon: {RESTAURANT.phoneDisplay} · E-Mail: {RESTAURANT.email}
+                <h3 className="font-medium text-[#0B1319]">2. Verantwortliche Stelle</h3>
+                <p className="mt-1.5">
+                  {RESTAURANT.owner}, {RESTAURANT.fullName}, {RESTAURANT.street},{' '}
+                  {RESTAURANT.postalCity} · Tel. {RESTAURANT.phoneDisplay} · {RESTAURANT.email}
                 </p>
               </div>
-
               <div>
-                <h3 className="font-serif text-xl font-semibold text-[#0F2438]">
-                  3. Hosting &amp; Server-Log-Dateien
-                </h3>
-                <p className="mt-2">
-                  Beim Aufruf dieser statischen Website werden durch den Hosting-Anbieter automatisch
-                  technische Zugriffsdaten (z. B. Browsertyp, Betriebssystem, Zeitpunkt des Abrufs und
-                  IP-Adresse) verarbeitet, um eine sichere und fehlerfreie Bereitstellung der Website
-                  gemäß Art. 6 Abs. 1 lit. f DSGVO zu gewährleisten.
+                <h3 className="font-medium text-[#0B1319]">3. Hosting &amp; externe Dienste</h3>
+                <p className="mt-1.5">
+                  Beim Aufruf der statischen Website werden technisch notwendige Server-Log-Daten
+                  verarbeitet (Art. 6 Abs. 1 lit. f DSGVO). Google Maps wird erst nach aktivem Klick
+                  auf „Karte laden“ geladen (Art. 6 Abs. 1 lit. a DSGVO).
                 </p>
               </div>
-
               <div>
-                <h3 className="font-serif text-xl font-semibold text-[#0F2438]">
-                  4. Externe Dienste (Google Maps &amp; Gutschein-Shop)
-                </h3>
-                <p className="mt-2">
-                  Die interaktive Google-Maps-Karte wird erst geladen, wenn Sie aktiv auf
-                  „Interaktive Karte laden“ klicken (Art. 6 Abs. 1 lit. a DSGVO). Beim Besuch
-                  externer Links (wie dem Gutschein-Shop oder Partner-Websites) gelten die
-                  Datenschutzbestimmungen der jeweiligen Anbieter.
-                </p>
-              </div>
-
-              <div>
-                <h3 className="font-serif text-xl font-semibold text-[#0F2438]">
-                  5. Ihre Rechte gemäß DSGVO
-                </h3>
-                <p className="mt-2">
-                  Sie haben jederzeit das Recht auf unentgeltliche Auskunft über Herkunft, Empfänger
-                  und Zweck Ihrer gespeicherten personenbezogenen Daten sowie ein Recht auf
-                  Berichtigung, Sperrung, Einschränkung der Verarbeitung, Datenübertragbarkeit oder
-                  Löschung dieser Daten. Außerdem steht Ihnen ein Beschwerderecht bei der zuständigen
-                  Aufsichtsbehörde zu.
+                <h3 className="font-medium text-[#0B1319]">4. Ihre Rechte gemäß DSGVO</h3>
+                <p className="mt-1.5">
+                  Sie haben jederzeit das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung
+                  der Verarbeitung, Datenübertragbarkeit sowie Beschwerde bei der zuständigen
+                  Aufsichtsbehörde.
                 </p>
               </div>
             </>

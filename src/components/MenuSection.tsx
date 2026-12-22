@@ -1,56 +1,25 @@
 import { useMemo, useState } from 'react';
-import {
-  Anchor,
-  Fish,
-  Leaf,
-  Phone,
-  Search,
-  Sparkles,
-  Sprout,
-  UtensilsCrossed,
-  X,
-} from 'lucide-react';
+import { ArrowUpRight, Search, X } from 'lucide-react';
 import {
   MENU_CATEGORIES,
   MENU_ITEMS,
   RESTAURANT,
-  type DietaryTag,
+  SIGNATURE_DISHES,
   type MenuCategoryId,
 } from '../data/restaurantData';
 
-interface MenuSectionProps {
-  activeCategory: MenuCategoryId | 'alle';
-  onCategoryChange: (cat: MenuCategoryId | 'alle') => void;
-}
+const FEATURED_FOUR = SIGNATURE_DISHES.slice(0, 4);
 
-const TAG_META: Record<DietaryTag, { label: string; className: string }> = {
-  fisch: {
-    label: 'Nordsee & Fisch',
-    className: 'bg-[#0F2438]/10 text-[#0F2438] border-[#0F2438]/15',
-  },
-  'haus-spezialitaet': {
-    label: 'Haus-Spezialität',
-    className: 'bg-[#B88B4A]/15 text-[#7A5522] border-[#B88B4A]/30',
-  },
-  vegetarisch: {
-    label: 'Vegetarisch',
-    className: 'bg-emerald-900/10 text-emerald-900 border-emerald-900/15',
-  },
-  vegan: {
-    label: 'Vegan / Option',
-    className: 'bg-teal-900/10 text-teal-900 border-teal-900/15',
-  },
-};
-
-export function MenuSection({ activeCategory, onCategoryChange }: MenuSectionProps) {
+export function MenuSection() {
+  const [activeCategory, setActiveCategory] = useState<MenuCategoryId | 'alle'>('fisch');
   const [searchQuery, setSearchQuery] = useState('');
-  const [dietFilter, setDietFilter] = useState<DietaryTag | 'alle'>('alle');
+
+  const isSearching = searchQuery.trim().length > 0;
 
   const filteredItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return MENU_ITEMS.filter((item) => {
-      if (activeCategory !== 'alle' && item.category !== activeCategory) return false;
-      if (dietFilter !== 'alle' && !item.tags?.includes(dietFilter)) return false;
+      if (!q && activeCategory !== 'alle' && item.category !== activeCategory) return false;
       if (q) {
         return (
           item.name.toLowerCase().includes(q) ||
@@ -59,11 +28,11 @@ export function MenuSection({ activeCategory, onCategoryChange }: MenuSectionPro
       }
       return true;
     });
-  }, [activeCategory, dietFilter, searchQuery]);
+  }, [activeCategory, searchQuery]);
 
   const groupedCategories = useMemo(() => {
     const cats =
-      activeCategory === 'alle'
+      isSearching || activeCategory === 'alle'
         ? MENU_CATEGORIES
         : MENU_CATEGORIES.filter((c) => c.id === activeCategory);
 
@@ -73,224 +42,207 @@ export function MenuSection({ activeCategory, onCategoryChange }: MenuSectionPro
         items: filteredItems.filter((item) => item.category === cat.id),
       }))
       .filter((group) => group.items.length > 0);
-  }, [activeCategory, filteredItems]);
-
-  const resetFilters = () => {
-    onCategoryChange('alle');
-    setDietFilter('alle');
-    setSearchQuery('');
-  };
+  }, [activeCategory, filteredItems, isSearching]);
 
   return (
-    <section id="speisekarte" className="linen-texture py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="mx-auto max-w-3xl text-center">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#966D34]">
-            <UtensilsCrossed className="h-3.5 w-3.5" />
-            <span>Die Kombüse · Speisekarte</span>
+    <section id="kombuese" className="border-t border-[#0B1319]/10 bg-[#FAFAF8] py-20 sm:py-28">
+      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
+        {/* Editorial Header */}
+        <div className="grid items-end gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <span className="font-mono-meta text-[#0B1319]/50">02 / Die Kombüse</span>
+            <h2 className="mt-3 font-serif text-5xl leading-[1.0] tracking-[-0.02em] text-[#0B1319] sm:text-6xl">
+              Speisekarte
+            </h2>
           </div>
-          <h2 className="mt-3 font-serif text-4xl font-semibold text-[#0F2438] sm:text-5xl">
-            Speisen &amp; Genießen
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-[#4C5A68] sm:text-base">
-            Von der Greetsieler Krabbensuppe über fangfrische Kutterscholle und deftige Schnitzel bis
-            zur liebevollen Kinderkarte — stöbern Sie durch unsere gesamte Karte.
+          <p className="text-[15px] leading-relaxed text-[#0B1319]/68 lg:col-span-5">
+            Nordsee-Fisch, klassische Schnitzel, Rumpsteak und eine eigene Kinderkarte — frisch
+            zubereitet für den Gastraum oder in kompostierbaren Verpackungen zum Mitnehmen.
           </p>
         </div>
 
-        {/* Filter & Search Bar */}
-        <div className="mt-12 rounded-2xl border border-[#0F2438]/10 bg-[#FAF8F4] p-4 shadow-[0_12px_36px_rgba(15,36,56,0.06)] sm:p-6">
-          {/* Category Pills */}
+        {/* Clean Unobstructed Signature Food Strip (4 real dishes, zero overlays) */}
+        <div className="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+          {FEATURED_FOUR.map((dish) => (
+            <button
+              key={dish.id}
+              type="button"
+              onClick={() => {
+                setSearchQuery('');
+                setActiveCategory(dish.menuCategory);
+              }}
+              className="group text-left focus:outline-none cursor-pointer"
+            >
+              <div className="overflow-hidden bg-[#EAE8E3]">
+                <img
+                  src={dish.image}
+                  alt={dish.title}
+                  className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                  loading="lazy"
+                />
+              </div>
+              <div className="mt-3 flex items-baseline justify-between gap-2">
+                <h3 className="font-serif text-xl text-[#0B1319] transition group-hover:text-[#143B5C]">
+                  {dish.title}
+                </h3>
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#0B1319]/35 transition group-hover:text-[#0B1319]" />
+              </div>
+              <p className="mt-0.5 text-xs text-[#0B1319]/55">{dish.kicker}</p>
+            </button>
+          ))}
+        </div>
+
+        {/* Architectural Category Tabs + Inline Search */}
+        <div className="mt-14 flex flex-col gap-5 border-y border-[#0B1319]/12 py-4 lg:flex-row lg:items-center lg:justify-between">
           <div
-            className="flex flex-wrap gap-2"
+            className="no-scrollbar flex items-center gap-x-6 gap-y-2 overflow-x-auto lg:flex-wrap lg:overflow-visible"
             role="tablist"
-            aria-label="Speisekarten-Kategorien"
+            aria-label="Kategorien der Speisekarte"
           >
+            {MENU_CATEGORIES.map((cat) => {
+              const active = !isSearching && activeCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => {
+                    setSearchQuery('');
+                    setActiveCategory(cat.id);
+                  }}
+                  className={`shrink-0 whitespace-nowrap border-b-2 pb-1 text-[13px] font-medium transition cursor-pointer ${
+                    active
+                      ? 'border-[#0B1319] text-[#0B1319]'
+                      : 'border-transparent text-[#0B1319]/50 hover:text-[#0B1319]'
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              );
+            })}
             <button
               type="button"
               role="tab"
-              aria-selected={activeCategory === 'alle'}
-              onClick={() => onCategoryChange('alle')}
-              className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition cursor-pointer ${
-                activeCategory === 'alle'
-                  ? 'bg-[#0F2438] text-[#FAF8F4] shadow-sm'
-                  : 'bg-[#EFEAE0] text-[#4C5A68] hover:bg-[#E2DACB] hover:text-[#0F2438]'
+              aria-selected={!isSearching && activeCategory === 'alle'}
+              onClick={() => {
+                setSearchQuery('');
+                setActiveCategory('alle');
+              }}
+              className={`shrink-0 whitespace-nowrap border-b-2 pb-1 text-[13px] font-medium transition cursor-pointer ${
+                !isSearching && activeCategory === 'alle'
+                  ? 'border-[#0B1319] text-[#0B1319]'
+                  : 'border-transparent text-[#0B1319]/50 hover:text-[#0B1319]'
               }`}
             >
               Alle ({MENU_ITEMS.length})
             </button>
-            {MENU_CATEGORIES.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                role="tab"
-                aria-selected={activeCategory === cat.id}
-                onClick={() => onCategoryChange(cat.id)}
-                className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition cursor-pointer ${
-                  activeCategory === cat.id
-                    ? 'bg-[#0F2438] text-[#FAF8F4] shadow-sm'
-                    : 'bg-[#EFEAE0] text-[#4C5A68] hover:bg-[#E2DACB] hover:text-[#0F2438]'
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
           </div>
 
-          {/* Search + Dietary Quick Filters */}
-          <div className="mt-4 flex flex-col gap-3 border-t border-[#0F2438]/8 pt-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="relative flex-1 max-w-md">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7B8894]" />
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Gericht oder Zutat suchen (z. B. Scholle, Bratkartoffeln, Steak)…"
-                aria-label="In der Speisekarte suchen"
-                className="w-full rounded-full border border-[#0F2438]/15 bg-white py-2.5 pl-10 pr-9 text-sm text-[#1A232C] placeholder:text-[#7B8894] focus:border-[#0F2438] focus:outline-none focus:ring-2 focus:ring-[#0F2438]/15"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  aria-label="Suche zurücksetzen"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7B8894] hover:text-[#0F2438]"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              )}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="mr-1 text-xs font-medium text-[#7B8894]">Filter:</span>
-              {(
-                [
-                  { id: 'alle', label: 'Alle', icon: Anchor },
-                  { id: 'haus-spezialitaet', label: 'Empfehlungen', icon: Sparkles },
-                  { id: 'fisch', label: 'Fisch', icon: Fish },
-                  { id: 'vegetarisch', label: 'Vegetarisch', icon: Leaf },
-                  { id: 'vegan', label: 'Vegan', icon: Sprout },
-                ] as const
-              ).map(({ id, label, icon: Icon }) => (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => setDietFilter(id)}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
-                    dietFilter === id
-                      ? 'border-[#B88B4A] bg-[#B88B4A]/15 text-[#7A5522]'
-                      : 'border-[#0F2438]/12 bg-white text-[#4C5A68] hover:border-[#0F2438]/30'
-                  }`}
-                >
-                  <Icon className="h-3.5 w-3.5" />
-                  <span>{label}</span>
-                </button>
-              ))}
-            </div>
+          <div className="relative w-full shrink-0 lg:w-64">
+            <Search className="pointer-events-none absolute left-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#0B1319]/40" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Karte durchsuchen…"
+              aria-label="In der Speisekarte suchen"
+              className="w-full border-b border-[#0B1319]/20 bg-transparent py-1.5 pl-6 pr-6 text-sm text-[#0B1319] placeholder:text-[#0B1319]/40 focus:border-[#0B1319] focus:outline-none"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label="Suche löschen"
+                className="absolute right-0 top-1/2 -translate-y-1/2 text-[#0B1319]/45 hover:text-[#0B1319]"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
           </div>
         </div>
 
-        {/* Menu Groups */}
+        {/* Clean Typographic Ledger */}
         {groupedCategories.length === 0 ? (
-          <div className="mt-12 rounded-2xl border border-dashed border-[#0F2438]/20 bg-[#FAF8F4] px-6 py-14 text-center">
-            <p className="font-serif text-2xl text-[#0F2438]">
-              Keine passenden Gerichte gefunden.
-            </p>
-            <p className="mt-2 text-sm text-[#4C5A68]">
-              Versuchen Sie einen anderen Suchbegriff oder setzen Sie die Filter zurück.
-            </p>
+          <div className="py-16 text-center">
+            <p className="font-serif text-3xl text-[#0B1319]">Kein Treffer für „{searchQuery}“</p>
             <button
               type="button"
-              onClick={resetFilters}
-              className="mt-5 inline-flex items-center rounded-full bg-[#0F2438] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#FAF8F4] hover:bg-[#16314A] cursor-pointer"
+              onClick={() => {
+                setSearchQuery('');
+                setActiveCategory('alle');
+              }}
+              className="mt-4 border-b border-[#0B1319] pb-0.5 text-sm font-medium text-[#0B1319] cursor-pointer"
             >
-              Alle Gerichte anzeigen
+              Gesamte Speisekarte anzeigen
             </button>
           </div>
         ) : (
-          <div className="mt-12 space-y-14">
+          <div className="mt-10 space-y-14">
             {groupedCategories.map(({ category, items }) => (
               <div key={category.id}>
-                <div className="flex flex-col justify-between gap-2 border-b border-[#0F2438]/15 pb-4 sm:flex-row sm:items-end">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4">
                   <div className="flex items-baseline gap-3">
-                    <span className="font-serif text-lg italic text-[#966D34]">
-                      {category.nauticalCode}
-                    </span>
-                    <h3 className="font-serif text-3xl font-semibold text-[#0F2438] sm:text-4xl">
+                    <span className="font-mono-meta text-[#0B1319]/40">{category.nauticalCode}</span>
+                    <h3 className="font-serif text-3xl text-[#0B1319] sm:text-4xl">
                       {category.label}
                     </h3>
                   </div>
-                  <p className="text-sm text-[#4C5A68]">{category.subtitle}</p>
+                  <p className="text-xs text-[#0B1319]/55">{category.subtitle}</p>
                 </div>
 
-                <div className="mt-6 grid gap-4 md:grid-cols-2">
-                  {items.map((item) => (
-                    <div
-                      key={item.id}
-                      className={`group rounded-xl border p-5 transition duration-200 ${
-                        item.highlight
-                          ? 'border-[#B88B4A]/45 bg-[#FAF8F4] shadow-[0_8px_24px_rgba(184,139,74,0.09)]'
-                          : 'border-[#0F2438]/10 bg-white/80 hover:border-[#0F2438]/25 hover:bg-white'
-                      }`}
-                    >
-                      <div className="flex flex-wrap items-start justify-between gap-2">
-                        <h4 className="font-serif text-xl font-semibold text-[#0F2438] sm:text-[22px] leading-snug">
-                          {item.name}
-                        </h4>
-                        {item.tags && item.tags.length > 0 && (
-                          <div className="flex flex-wrap gap-1.5">
-                            {item.tags.map((tag) => (
-                              <span
-                                key={tag}
-                                className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] ${TAG_META[tag].className}`}
-                              >
-                                {TAG_META[tag].label}
-                              </span>
-                            ))}
-                          </div>
-                        )}
+                <div className="grid grid-cols-1 border-t border-[#0B1319]/12 md:grid-cols-2 md:gap-x-12">
+                  {items.map((item) => {
+                    const noteLabels = (item.tags || [])
+                      .filter((t) => t === 'vegetarisch' || t === 'vegan' || t === 'haus-spezialitaet')
+                      .map((t) =>
+                        t === 'haus-spezialitaet'
+                          ? 'Hausklassiker'
+                          : t === 'vegan'
+                            ? 'Vegan / Option'
+                            : 'Vegetarisch',
+                      );
+
+                    return (
+                      <div
+                        key={item.id}
+                        className="border-b border-[#0B1319]/10 py-5"
+                      >
+                        <div className="flex items-baseline justify-between gap-4">
+                          <h4 className="text-[16px] font-medium text-[#0B1319]">
+                            {item.name}
+                          </h4>
+                          {noteLabels.length > 0 && (
+                            <span className="font-mono-meta shrink-0 text-[#143B5C]">
+                              {noteLabels[0]}
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-1.5 text-[14px] leading-relaxed text-[#0B1319]/62">
+                          {item.description}
+                        </p>
                       </div>
-                      <p className="mt-2 text-sm leading-relaxed text-[#4C5A68]">
-                        {item.description}
-                      </p>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             ))}
           </div>
         )}
 
-        {/* Sustainability, Takeaway & Allergen Info Strip */}
-        <div className="mt-16 grid gap-6 rounded-2xl border border-[#0F2438]/12 bg-[#EFEAE0] p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
-          <div className="flex items-start gap-4 lg:col-span-8">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0F2438] text-[#D4A866]">
-              <Sprout className="h-5 w-5" />
-            </div>
-            <div>
-              <h4 className="font-serif text-2xl font-semibold text-[#0F2438]">
-                Nachhaltige Abholung &amp; Allergen-Auskunft
-              </h4>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#4C5A68]">
-                Alle Speisen auch zum Abholen: Unser Verpackungsmaterial aus{' '}
-                <strong className="font-semibold text-[#1A232C]">Zuckerrohrfasern</strong> ist
-                biologisch abbaubar und kann über die Bio-Tonne entsorgt werden — auch bei unseren
-                Salat- und Suppenschalen achten wir auf Nachhaltigkeit. Aktuelle Tagespreise und
-                Auskunft zu enthaltenen Allergenen geben wir gerne persönlich oder telefonisch.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-col sm:flex-row lg:col-span-4 lg:justify-end">
-            <a
-              href={RESTAURANT.phoneHref}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0F2438] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#FAF8F4] transition hover:bg-[#16314A]"
-            >
-              <Phone className="h-3.5 w-3.5 text-[#D4A866]" />
-              <span>Bestellen &amp; Fragen: {RESTAURANT.phoneDisplay}</span>
-            </a>
-          </div>
+        {/* Minimal Footnote Strip */}
+        <div className="mt-12 flex flex-col justify-between gap-4 border-t border-[#0B1319]/12 pt-6 text-xs leading-relaxed text-[#0B1319]/60 sm:flex-row sm:items-center">
+          <p className="max-w-2xl">
+            Alle Gerichte auch zum Abholen in biologisch abbaubaren Verpackungen aus
+            Zuckerrohrfasern (Bio-Tonne). Aktuelle Tagespreise &amp; Allergen-Auskunft erhalten Sie
+            gerne telefonisch.
+          </p>
+          <a
+            href={RESTAURANT.phoneHref}
+            className="shrink-0 font-medium text-[#0B1319] underline decoration-[#0B1319]/30 underline-offset-4 hover:decoration-[#0B1319]"
+          >
+            Bestellen &amp; Fragen: {RESTAURANT.phoneDisplay}
+          </a>
         </div>
       </div>
     </section>
