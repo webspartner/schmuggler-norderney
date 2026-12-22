@@ -26,10 +26,11 @@ export function Hero() {
         <img
           src="./images/interior-hall.jpg"
           alt="Sonnendurchfluteter Gastraum im Restaurant Schmuggler auf Norderney"
-          className="h-full w-full object-cover object-center"
+          className="h-full w-full object-cover object-center brightness-[0.82] contrast-[1.06]"
         />
-        {/* Warm cinematic scrim — never muddy black, lets oak wood & daylight breathe */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#161310]/45 via-[#161310]/20 to-[#161310]/55" />
+        {/* Rich warm cinema scrim so bright cream typography pops effortlessly */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#120F0C]/70 via-[#120F0C]/48 to-[#120F0C]/75" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(14,11,9,0.42)_0%,rgba(14,11,9,0.12)_68%,transparent_100%)]" />
       </motion.div>
 
       {/* Top spacer for floating nav */}
@@ -44,7 +45,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="wordmark-display text-[clamp(2.5rem,9vw,8.25rem)] font-medium uppercase leading-[0.92] tracking-[0.06em] text-[#F6F3EC] drop-shadow-[0_6px_32px_rgba(20,16,12,0.38)]"
+          className="wordmark-display text-[clamp(2.5rem,9vw,8.25rem)] font-medium uppercase leading-[0.92] tracking-[0.06em] text-[#FCFBF7] drop-shadow-[0_8px_36px_rgba(10,8,6,0.58)]"
         >
           Schmuggler
         </motion.h1>
@@ -53,7 +54,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[#F6F3EC]/92 drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)] sm:text-[13.5px] sm:tracking-[0.26em]"
+          className="mt-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[#FCFBF7]/95 drop-shadow-[0_2px_14px_rgba(0,0,0,0.65)] sm:text-[13.5px] sm:tracking-[0.26em]"
         >
           Norderney · Insel-Restaurant seit 1973
         </motion.p>

@@ -50,7 +50,7 @@ export function Navbar() {
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         solid
           ? 'border-b border-[#1B1917]/10 bg-[#F6F3EC]/95 text-[#1B1917] backdrop-blur-md'
-          : 'bg-gradient-to-b from-[#15120F]/55 via-[#15120F]/20 to-transparent text-[#F6F3EC]'
+          : 'bg-gradient-to-b from-[#120F0C]/72 via-[#120F0C]/32 to-transparent text-[#FCFBF7]'
       }`}
     >
       <div className="mx-auto flex h-[74px] max-w-[1440px] items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
